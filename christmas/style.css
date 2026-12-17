@@ -13,16 +13,29 @@ body>.page-sp{display:none}
   .page-sp::-webkit-scrollbar{display:none}
   body{background:#fdfdfd}
 }
-.main{width:min(440px,100%)!important;min-width:0!important;height:100dvh;z-index:1;scrollbar-width:none}
+.main{width:min(440px,100%)!important;min-width:0!important;height:100dvh;position:relative;z-index:10;scrollbar-width:none}
 .main::-webkit-scrollbar{display:none}
-.snow-wrap{pointer-events:none}
-.snow-layer{width:100%!important;height:100%!important;animation:snowfall linear infinite}
-.snow-layer:nth-child(1){animation-duration:26s}
-.snow-layer:nth-child(2){animation-duration:18s}
-.snow-layer:nth-child(3){animation-duration:12s}
-@keyframes snowfall{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
-.ground{pointer-events:none;z-index:0}
-.snowman{pointer-events:none;z-index:2}
+/* 雪: SVG本来の縦横比(1280x1413.78)を保ったまま画面を覆い、同じ絵を2枚つないで途切れなく降らせる(丸が楕円にならない) */
+.snow-wrap{pointer-events:none;z-index:0}
+.snow-layer{position:absolute;top:0;left:50%;translate:-50% 0;width:max(100%,calc(100dvh * 1280 / 1413.78));animation:snowfall linear infinite;will-change:transform}
+.snow-layer img{display:block;width:100%;height:auto;aspect-ratio:1280/1413.78}
+.snow-layer:nth-child(1){animation-duration:70s}
+.snow-layer:nth-child(2){animation-duration:48s}
+.snow-layer:nth-child(3){animation-duration:32s}
+@keyframes snowfall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+/* 雪の地面: 画面幅・高さに合わせて可変 */
+.ground{pointer-events:none;z-index:0;left:0!important;width:100%!important;height:min(140px,18dvh)!important;transform:none!important}
+.ground img{width:100%;height:100%}
+/* 雪だるま: 地面に接地した固定位置(メイン画面より後ろ) */
+.snowman{pointer-events:none;z-index:1;top:auto!important;bottom:calc(min(140px,18dvh) * 0.43);left:max(16px,calc(50% - 592px))!important}
+/* introduction: 横に流れるマーキー */
+.intro-track{display:flex;width:max-content;height:100%;align-items:center;animation:intro-scroll 14s linear infinite;will-change:transform}
+.intro-track span{padding-right:72px}
+@keyframes intro-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ひらく/とじるアイコン: 左向きシェブロンを回して上下向きに */
+.accordion-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:none}
+.accordion-icon img{width:7px;height:12px;transform:rotate(90deg);transition:transform .25s ease}
+.accordion.closed .accordion-icon img{transform:rotate(-90deg)}
 .hero{z-index:0}
 .title-layer{animation:titlecycle 14s ease-in-out infinite}
 @keyframes titlecycle{0%,100%{opacity:0}12%,30%{opacity:1}45%{opacity:0}}
@@ -30,7 +43,8 @@ body>.page-sp{display:none}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .accordion.closed .accordion-body{display:none}
 @media (prefers-reduced-motion:reduce){
-  .snow-layer,.title-layer,.floaty{animation:none}
+  .snow-layer,.title-layer,.floaty,.intro-track{animation:none}
+  .accordion-icon img{transition:none}
 }
 .bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-from),var(--tw-to))}
 .content-stretch{align-content:stretch}
