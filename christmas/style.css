@@ -51,8 +51,8 @@ body>.page-sp{display:none}
 .floaty-juice{animation:floaty-juice 3.9s ease-in-out -0.7s infinite}
 @keyframes floaty-juice{0%,100%{transform:translate(-3px,0) rotate(-4deg) scale(1)}50%{transform:translate(3px,-6px) rotate(5deg) scale(1.03)}}
 /* 「推しとの1日」右側の装飾: 文字に被らないよう右へずらす */
-.oshi-decor-star{margin-left:236px!important}
-.oshi-decor-dot{margin-left:247px!important}
+.oshi-decor-star{margin-left:212px!important}
+.oshi-decor-dot{margin-left:226px!important}
 .accordion.closed .accordion-body{display:none}
 @media (prefers-reduced-motion:reduce){
   .snow-layer,.title-layer,.floaty,.intro-track{animation:none}
