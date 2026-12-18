@@ -28,6 +28,10 @@ body>.page-sp{display:none}
 .ground img{width:100%;height:100%}
 /* 雪だるま: 地面に接地した固定位置(メイン画面より後ろ) */
 .snowman{pointer-events:none;z-index:1;top:auto!important;bottom:calc(min(140px,18dvh) * 0.43);left:max(16px,calc(50% - 592px))!important}
+/* 犬(PCのみ): 右下の雪の上に接地、メイン画面より後ろ。しっぽだけ振る */
+.dog{pointer-events:none;z-index:1;width:200px;height:229px;top:auto!important;left:auto!important;bottom:calc(min(140px,18dvh) * 0.57);right:max(16px,calc(50% - 560px))}
+.dog-tail{width:80px;height:66px;bottom:7px;right:1px;transform-origin:8% 92%;animation:dog-wag 1.6s ease-in-out infinite}
+@keyframes dog-wag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-9deg)}}
 /* introduction: 横に流れるマーキー */
 .intro-track{display:flex;width:max-content;height:100%;align-items:center;animation:intro-scroll 14s linear infinite;will-change:transform}
 .intro-track span{padding-right:72px}
@@ -55,7 +59,7 @@ body>.page-sp{display:none}
 .oshi-decor-dot{margin-left:226px!important}
 .accordion.closed .accordion-body{display:none}
 @media (prefers-reduced-motion:reduce){
-  .snow-layer,.title-layer,.floaty,.intro-track{animation:none}
+  .snow-layer,.title-layer,.floaty,.intro-track,.dog-tail{animation:none}
   .accordion-icon img{transition:none}
 }
 .bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-from),var(--tw-to))}
