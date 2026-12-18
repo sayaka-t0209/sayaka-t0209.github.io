@@ -58,6 +58,12 @@ body>.page-sp{display:none}
 .oshi-decor-star{margin-left:212px!important}
 .oshi-decor-dot{margin-left:226px!important}
 .accordion.closed .accordion-body{display:none}
+/* 閉じている時: 見出し下の点線を消し、余白を詰める。「ひらく」ボタンは枠線色でベタ塗り+白抜き */
+.accordion.closed{padding-bottom:8px}
+.accordion.closed>div:first-child{border-bottom-color:transparent;padding-bottom:0}
+.accordion.closed .accordion-btn{background-color:#138d90}
+.accordion.closed .accordion-btn p{color:#fdfdfd}
+.accordion.closed .accordion-icon img{filter:brightness(0) invert(1)}
 @media (prefers-reduced-motion:reduce){
   .snow-layer,.title-layer,.floaty,.intro-track,.dog-tail{animation:none}
   .accordion-icon img{transition:none}
